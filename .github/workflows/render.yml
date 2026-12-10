@@ -8,9 +8,15 @@ on:
         required: false
         default: "16"
         type: string
+      merge_from_run:
+        description: "Optional existing run ID to merge chunks & audio from without re-rendering"
+        required: false
+        default: ""
+        type: string
 
 jobs:
   bundle:
+    if: ${{ inputs.merge_from_run == '' }}
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
@@ -66,6 +72,7 @@ jobs:
           retention-days: 1
 
   render:
+    if: ${{ inputs.merge_from_run == '' }}
     needs: bundle
     runs-on: ubuntu-latest
     strategy:
@@ -114,21 +121,43 @@ jobs:
           retention-days: 1
 
   merge:
-    needs: render
+    if: ${{ always() && (inputs.merge_from_run != '' || needs.render.result == 'success') }}
+    needs: [bundle, render]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Download All Chunks
+      - name: Download All Chunks (Current Run)
+        if: ${{ inputs.merge_from_run == '' }}
         uses: actions/download-artifact@v4
         with:
           pattern: chunk-*
           path: out/chunks
           merge-multiple: true
 
-      - name: Download Audio Mix
+      - name: Download Audio Mix (Current Run)
+        if: ${{ inputs.merge_from_run == '' }}
         uses: actions/download-artifact@v4
         with:
+          name: audio-mix
+          path: audio
+
+      - name: Download Chunks & Audio (Existing Run)
+        if: ${{ inputs.merge_from_run != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ inputs.merge_from_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          pattern: chunk-*
+          path: out/chunks
+          merge-multiple: true
+
+      - name: Download Audio Mix (Existing Run)
+        if: ${{ inputs.merge_from_run != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ inputs.merge_from_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
           name: audio-mix
           path: audio
 
@@ -138,7 +167,7 @@ jobs:
       - name: Concatenate Chunks & Mux Audio (-14 LUFS Two-Pass Loudnorm)
         run: |
           mkdir -p out
-          ls -1 out/chunks/chunk_*.mp4 | sort | awk '{print "file \x27" $0 "\x27"}' > out/chunks.txt
+          ls -1 "$PWD"/out/chunks/chunk_*.mp4 | sort | awk '{print "file \x27" $0 "\x27"}' > out/chunks.txt
           cat out/chunks.txt
           ffmpeg -y -loglevel error -f concat -safe 0 -i out/chunks.txt -c copy -movflags +faststart out/video.mp4
 
