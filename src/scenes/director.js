@@ -384,20 +384,21 @@ export function createDirector(webglCanvas, overlay) {
       });
 
       crane.root.visible = true;
-      const cx = (prof.outer + prof.inner) * 0.52;
+      crane.root.scale.setScalar(0.26);
+      const cx = prof.outer + 0.22;
       crane.root.position.set(cx, craneY, cx);
       crane.root.rotation.set(0, Math.PI * 0.25, 0);
       crane.update({
         jibYaw: Math.sin(shot.u * Math.PI * 1.4) * 0.35,
-        hoistLen: lerp(5.4, 2.2, smoothstep(0.15, 0.85, shot.u)),
+        hoistLen: lerp(5.0, 2.2, smoothstep(0.15, 0.85, shot.u)),
         ratchetStep: climbU * 5.0,
         t,
       });
-      hudState.craneY = craneY;
+      hudState.craneY = craneY + 0.5;
 
       camera.fov = 40;
-      camera.position.set(cx + 6.8, craneY + 1.4, cx + 8.4);
-      camera.lookAt(cx * 0.55, craneY + 0.6, cx * 0.55);
+      camera.position.set(cx + 6.4, craneY + 1.5, cx + 8.0);
+      camera.lookAt(cx * 0.72, craneY + 0.7, cx * 0.72);
     } else if (shot.id === "S6") {
       // S6: Macro 900C Hot-Riveting & Thermal Shrinkage Clamping
       setStageVisibility({ c: true });

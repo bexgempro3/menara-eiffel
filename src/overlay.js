@@ -62,10 +62,27 @@ export function createOverlay(canvas, cues = []) {
     const p = project(anchorWorld, camera);
     if (!p.visible) return;
 
-    const ex = clamp(p.x + dx, 36, canvas.width - 36);
-    const ey = clamp(p.y + dy, 90, canvas.height - 230);
-    const align = dx >= 0 ? "left" : "right";
-    const textX = dx >= 0 ? ex + 10 : ex - 10;
+    // Measure text width so callouts NEVER clip past the left/right edges of 720px frame
+    ctx.save();
+    ctx.font = '600 17px "IBM Plex Mono", monospace';
+    const wTitle = ctx.measureText(title).width;
+    ctx.font = '500 14px "Plus Jakarta Sans", sans-serif';
+    const wSub = sub ? ctx.measureText(sub).width : 0;
+    ctx.restore();
+    const maxTextW = Math.max(wTitle, wSub);
+
+    let dir = dx >= 0 ? 1 : -1;
+    // Flip direction if too close to edge
+    if (dir > 0 && p.x + dx + maxTextW + 34 > canvas.width) dir = -1;
+    if (dir < 0 && p.x + dx - maxTextW - 34 < 0) dir = 1;
+
+    const minEx = dir < 0 ? maxTextW + 34 : 36;
+    const maxEx = dir > 0 ? canvas.width - maxTextW - 34 : canvas.width - 36;
+    const rawEx = p.x + Math.abs(dx) * dir;
+    const ex = clamp(rawEx, Math.min(minEx, maxEx), Math.max(minEx, maxEx));
+    const ey = clamp(p.y + dy, 96, canvas.height - 230);
+    const align = dir >= 0 ? "left" : "right";
+    const textX = dir >= 0 ? ex + 10 : ex - 10;
 
     ctx.save();
     ctx.globalAlpha = clamp(alpha, 0, 1);

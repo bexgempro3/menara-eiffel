@@ -175,6 +175,11 @@ export function createHydraulicLift({ ironTex }) {
   roof.position.y = 4.05;
   cabinGimbal.add(roof);
 
+  // Brass roof haul-cable anchor shackle (locks cable physically to cabin roof)
+  const shackle = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.24, 0.32, 12), brassMat);
+  shackle.position.y = 4.24;
+  cabinGimbal.add(shackle);
+
   // Corner brass mullions & glazed walls
   for (const cx of [-1.26, 1.26]) {
     for (const cz of [-0.92, 0.92]) {
@@ -219,8 +224,11 @@ export function createHydraulicLift({ ironTex }) {
     topPulley.rotation.z = -dist / 0.85;
     hydPiston.position.y = lerp(4.8, 8.6, u);
 
-    // Update haul cable from cabin roof to top pulley
-    _cA.set(pt.x, pt.y + 4.4, 0);
+    // Update haul cable locked directly into brass roof anchor shackle
+    const roofWorld = new THREE.Vector3(0, 4.28, 0);
+    cabinGimbal.updateMatrixWorld(true);
+    cabinGimbal.localToWorld(roofWorld);
+    _cA.copy(roofWorld);
     _cB.set(topPt.x - 0.4, topPt.y + 0.5, 0);
     _cDir.subVectors(_cB, _cA);
     const len = _cDir.length();
