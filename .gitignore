@@ -1,0 +1,11 @@
+node_modules/
+.sfx-cache/
+audio/.tts-cache.json
+audio/.groq-cache.json
+out/chunks/
+out/video.mp4
+out/film.mp4
+out/lookdev/*.jpg
+out/qa/*.jpg
+out/qa/closeups/*.jpg
+.DS_Store

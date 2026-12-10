@@ -1,0 +1,104 @@
+name: Cinecode QA & Audio
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Job mode: lookdev | audio | qa | styleref"
+        required: true
+        type: choice
+        options:
+          - lookdev
+          - audio
+          - qa
+          - styleref
+      styleref_times:
+        description: "4 space-separated timestamps for styleref mode (e.g. '4.5 64.0 78.0 101.0')"
+        required: false
+        default: "4.5 64.0 78.0 101.0"
+        type: string
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Cache npm & Playwright
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.npm
+            ~/.cache/ms-playwright
+          key: cinecode-deps-${{ runner.os }}-${{ hashFiles('package.json') }}
+          restore-keys: |
+            cinecode-deps-${{ runner.os }}-
+
+      - name: Install Node dependencies & Chromium
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright-core install chromium-headless-shell --with-deps
+
+      - name: Run Look-Dev & Asset QA
+        if: ${{ inputs.mode == 'lookdev' }}
+        run: |
+          node scripts/cinecode/still.mjs . --plan out/lookdev/plan.json --angle swiftshader
+
+      - name: Upload Look-Dev Artifacts
+        if: ${{ inputs.mode == 'lookdev' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: lookdev-qa
+          path: out/lookdev/
+          retention-days: 1
+
+      - name: Setup Python & Build Audio Mix
+        if: ${{ inputs.mode == 'audio' }}
+        run: |
+          python3 -m pip install --quiet numpy scipy soundfile
+          if [ -f audio/fetch-sfx.sh ]; then
+            bash audio/fetch-sfx.sh
+          fi
+          node scripts/cinecode/events.mjs . --size 720x1280 --angle swiftshader --out audio/events.json
+          python3 audio/mix.py
+
+      - name: Upload Audio Artifacts
+        if: ${{ inputs.mode == 'audio' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: audio-build
+          path: |
+            audio/events.json
+            audio/mix.wav
+            assets/sfx/
+          retention-days: 1
+
+      - name: Run Multi-Scale QA
+        if: ${{ inputs.mode == 'qa' }}
+        run: |
+          node scripts/cinecode/still.mjs . --plan out/qa/plan.json --angle swiftshader
+
+      - name: Upload Multi-Scale QA Artifacts
+        if: ${{ inputs.mode == 'qa' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: multiscale-qa
+          path: out/qa/
+          retention-days: 1
+
+      - name: Generate Post-QA style-ref.jpg
+        if: ${{ inputs.mode == 'styleref' }}
+        run: |
+          node scripts/cinecode/still.mjs . ${{ inputs.styleref_times }} --size 720x1280 --scale 0.5 --sheet style-ref.jpg --angle swiftshader
+
+      - name: Upload style-ref.jpg
+        if: ${{ inputs.mode == 'styleref' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: style-ref
+          path: style-ref.jpg
+          retention-days: 1

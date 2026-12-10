@@ -1,0 +1,172 @@
+name: Cinecode Distributed Render
+
+on:
+  workflow_dispatch:
+    inputs:
+      chunks:
+        description: "Number of parallel render chunks (max 16)"
+        required: false
+        default: "16"
+        type: string
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      total_frames: ${{ steps.plan.outputs.total_frames }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Compute Chunk Matrix
+        id: plan
+        run: |
+          node -e '
+            const fs = require("fs");
+            const ev = JSON.parse(fs.readFileSync("audio/events.json", "utf8"));
+            const dur = Number(ev.dur);
+            if (!(dur > 0)) throw new Error("Invalid dur in audio/events.json");
+            const fps = 24;
+            const totalFrames = Math.ceil(dur * fps);
+            const maxChunks = Math.min(16, Math.max(1, Number(process.env.REQ_CHUNKS || 16)));
+            const chunks = Math.min(maxChunks, totalFrames);
+            const per = Math.ceil(totalFrames / chunks);
+            const items = [];
+            for (let i = 0; i < chunks; i++) {
+              const start = i * per;
+              const end = Math.min(totalFrames, start + per);
+              if (start >= end) break;
+              items.push({ idx: i, pad: String(i).padStart(2, "0"), start, end });
+            }
+            const out = process.env.GITHUB_OUTPUT;
+            fs.appendFileSync(out, `matrix=${JSON.stringify({ include: items })}\n`);
+            fs.appendFileSync(out, `total_frames=${totalFrames}\n`);
+            console.log(`Planned ${items.length} chunks for ${totalFrames} frames (${dur.toFixed(2)}s @ ${fps}fps)`);
+          '
+        env:
+          REQ_CHUNKS: ${{ inputs.chunks }}
+
+      - name: Verify Audio Mix Exists
+        run: |
+          test -s audio/mix.wav
+
+  render:
+    needs: bundle
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.bundle.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Cache npm & Playwright
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.npm
+            ~/.cache/ms-playwright
+          key: cinecode-deps-${{ runner.os }}-${{ hashFiles('package.json') }}
+          restore-keys: |
+            cinecode-deps-${{ runner.os }}-
+
+      - name: Install Node dependencies & Chromium
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright-core install chromium-headless-shell --with-deps
+
+      - name: Render Chunk ${{ matrix.pad }}
+        run: |
+          node scripts/render-chunk.mjs . \
+            --start-frame ${{ matrix.start }} \
+            --end-frame ${{ matrix.end }} \
+            --fps 24 \
+            --size 720x1280 \
+            --crf 23 \
+            --preset fast \
+            --angle swiftshader \
+            --out out/chunks/chunk_${{ matrix.pad }}.mp4
+
+      - name: Upload Chunk Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.pad }}
+          path: out/chunks/chunk_${{ matrix.pad }}.mp4
+          retention-days: 1
+
+  merge:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download All Chunks
+        uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          path: out/chunks
+          merge-multiple: true
+
+      - name: Concatenate Chunks & Mux Audio (-14 LUFS Two-Pass Loudnorm)
+        run: |
+          mkdir -p out
+          ls -1 out/chunks/chunk_*.mp4 | sort | awk '{print "file \x27" $0 "\x27"}' > out/chunks.txt
+          cat out/chunks.txt
+          ffmpeg -y -loglevel error -f concat -safe 0 -i out/chunks.txt -c copy -movflags +faststart out/video.mp4
+
+          node -e '
+            const { execFileSync, spawnSync } = require("child_process");
+            const probe = spawnSync("ffmpeg", [
+              "-hide_banner", "-i", "audio/mix.wav",
+              "-af", "loudnorm=I=-14:TP=-1.0:LRA=11:print_format=json",
+              "-f", "null", "-"
+            ], { encoding: "utf8" });
+            const mMatch = (probe.stderr || "").match(/\{\s*"input_i"[\s\S]*?\}/);
+            let af = "aformat=sample_rates=48000:channel_layouts=stereo,apad";
+            if (mMatch) {
+              const m = JSON.parse(mMatch[0]);
+              if (Number.isFinite(Number(m.input_i)) && Number(m.input_i) > -70) {
+                af = `loudnorm=I=-14:TP=-1.0:LRA=11:linear=true:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset},aformat=sample_rates=48000:channel_layouts=stereo,apad`;
+              }
+            }
+            execFileSync("ffmpeg", [
+              "-y", "-loglevel", "error",
+              "-i", "out/video.mp4",
+              "-i", "audio/mix.wav",
+              "-map", "0:v:0", "-map", "1:a:0",
+              "-c:v", "copy",
+              "-af", af,
+              "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2",
+              "-shortest", "-movflags", "+faststart",
+              "out/film.mp4"
+            ], { stdio: "inherit" });
+          '
+
+      - name: Verify Final Film Streams, Black Frames & Loudness
+        run: |
+          {
+            echo "=== FFPROBE ==="
+            ffprobe -v error -show_entries format=duration,size \
+              -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,pix_fmt,sample_rate,channels \
+              -of json out/film.mp4
+            echo "=== BLACKDETECT + VOLUMEDETECT + EBUR128 ==="
+            ffmpeg -i out/film.mp4 -vf "blackdetect=d=0.5:pix_th=0.05" \
+              -af "volumedetect,ebur128=framelog=quiet" -f null - 2>&1 \
+              | grep -E "black_start|max_volume|mean_volume|I:|Peak:" || true
+          } | tee out/verify.txt
+
+      - name: Upload Final Film
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-film
+          path: |
+            out/film.mp4
+            out/verify.txt
+          retention-days: 1

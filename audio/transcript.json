@@ -1,0 +1,2002 @@
+{
+  "model": "whisper-large-v3",
+  "duration": 123.990003392,
+  "text": " Tahun 1889, belum ada bangunan manusia yang menembus 300 meter. Di tepi sungai Seine, kerangka besi ini selesai dalam 26 bulan. Rahasia kecepatannya ada di pabrik Levalois-Perret. 18.038 komponen besi tempa dipotong dan dilubangi dengan ketelitian 0,1 mm, total 7.300 ton. Dua kaki barat berdiri di lumpur basah sungai Seine. Pekerja menenggelamkan caisson besi bertekanan udara 15 meter ke bawah agar galian tetap kering. Di atas pondasi miring 54 derajat, donkrak hidrolik 800 ton menyetel keempat kaki sejajar. Keempat kaki miring awalnya ditopang menara perancah kayu. Begitu balok sabuk mengunci lantai pertama di 57 meter rangka menjadi kaku dan lengkungan dekoratif dipasang di bawahnya Lebih tinggi lagi 4 direct uap merambat langsung di rel dalam kaki miring Mengangkat modul rangka kisi demi kisi hingga lantai kedua di 115 meter Seluruh sambungan diikat 2,5 juta paku keling Paku dipanaskan 900 derajat, dipalu membentuk kubar Lalu saat mendingin, logamnya menyusut kuat, menjepit plat besi makin rapat Lengkungan menara ini dihitung khusus melawan badai angin Kurufa kakinya mengalihkan dorongan angin menjadi gaya tekan lurus ke tanah. Kisi terbukanya membiarkan angin menembus, sehingga puncak menara hanya bergoyang sekitar 10 cm saat badai. Di dalam kaki yang melengkung, lift hidrolik berkabin ganda meluncur di rel miring. Mekanisme penyeimbangnya menjaga lantai kabin tetap datar saat sudut kaki makin tegak. Maret 1889, puncak 300 meter pun tercapai. Direncanakan berdiri 20 tahun, struktur besi tempa ini terus menyala melampaui satu abad.",
+  "words": [
+    {
+      "word": "Tahun",
+      "start": 0,
+      "end": 0.3
+    },
+    {
+      "word": "1889,",
+      "start": 0.3,
+      "end": 2.58
+    },
+    {
+      "word": "belum",
+      "start": 2.58,
+      "end": 2.66
+    },
+    {
+      "word": "ada",
+      "start": 2.66,
+      "end": 3.04
+    },
+    {
+      "word": "bangunan",
+      "start": 3.04,
+      "end": 3.5
+    },
+    {
+      "word": "manusia",
+      "start": 3.5,
+      "end": 3.98
+    },
+    {
+      "word": "yang",
+      "start": 3.98,
+      "end": 4.3
+    },
+    {
+      "word": "menembus",
+      "start": 4.3,
+      "end": 4.8
+    },
+    {
+      "word": "300",
+      "start": 4.8,
+      "end": 5.34
+    },
+    {
+      "word": "meter.",
+      "start": 5.34,
+      "end": 6.16
+    },
+    {
+      "word": "Di",
+      "start": 6.68,
+      "end": 6.8
+    },
+    {
+      "word": "tepi",
+      "start": 6.8,
+      "end": 6.94
+    },
+    {
+      "word": "sungai",
+      "start": 6.94,
+      "end": 7.2
+    },
+    {
+      "word": "Seine,",
+      "start": 7.2,
+      "end": 7.96
+    },
+    {
+      "word": "kerangka",
+      "start": 7.96,
+      "end": 8.28
+    },
+    {
+      "word": "besi",
+      "start": 8.28,
+      "end": 8.48
+    },
+    {
+      "word": "ini",
+      "start": 8.48,
+      "end": 8.78
+    },
+    {
+      "word": "selesai",
+      "start": 8.78,
+      "end": 9.48
+    },
+    {
+      "word": "dalam",
+      "start": 9.48,
+      "end": 9.86
+    },
+    {
+      "word": "26",
+      "start": 9.86,
+      "end": 10.46
+    },
+    {
+      "word": "bulan.",
+      "start": 10.46,
+      "end": 11.04
+    },
+    {
+      "word": "Rahasia",
+      "start": 12.34,
+      "end": 12.66
+    },
+    {
+      "word": "kecepatannya",
+      "start": 12.66,
+      "end": 13.36
+    },
+    {
+      "word": "ada",
+      "start": 13.36,
+      "end": 13.8
+    },
+    {
+      "word": "di",
+      "start": 13.8,
+      "end": 13.96
+    },
+    {
+      "word": "pabrik",
+      "start": 13.96,
+      "end": 14.32
+    },
+    {
+      "word": "Levalois-Perret.",
+      "start": 14.32,
+      "end": 15.18
+    },
+    {
+      "word": "18.038",
+      "start": 16.02,
+      "end": 17.68
+    },
+    {
+      "word": "komponen",
+      "start": 17.68,
+      "end": 18.12
+    },
+    {
+      "word": "besi",
+      "start": 18.12,
+      "end": 18.4
+    },
+    {
+      "word": "tempa",
+      "start": 18.4,
+      "end": 18.7
+    },
+    {
+      "word": "dipotong",
+      "start": 18.7,
+      "end": 19.74
+    },
+    {
+      "word": "dan",
+      "start": 19.74,
+      "end": 20.06
+    },
+    {
+      "word": "dilubangi",
+      "start": 20.06,
+      "end": 20.56
+    },
+    {
+      "word": "dengan",
+      "start": 20.56,
+      "end": 20.88
+    },
+    {
+      "word": "ketelitian",
+      "start": 20.88,
+      "end": 21.52
+    },
+    {
+      "word": "0,1",
+      "start": 21.52,
+      "end": 22.54
+    },
+    {
+      "word": "mm,",
+      "start": 22.54,
+      "end": 23.62
+    },
+    {
+      "word": "total",
+      "start": 23.62,
+      "end": 24.06
+    },
+    {
+      "word": "7.300",
+      "start": 24.06,
+      "end": 25.22
+    },
+    {
+      "word": "ton.",
+      "start": 25.22,
+      "end": 25.6
+    },
+    {
+      "word": "Dua",
+      "start": 26.76,
+      "end": 27
+    },
+    {
+      "word": "kaki",
+      "start": 27,
+      "end": 27.3
+    },
+    {
+      "word": "barat",
+      "start": 27.3,
+      "end": 27.62
+    },
+    {
+      "word": "berdiri",
+      "start": 27.62,
+      "end": 28.02
+    },
+    {
+      "word": "di",
+      "start": 28.02,
+      "end": 28.22
+    },
+    {
+      "word": "lumpur",
+      "start": 28.22,
+      "end": 28.42
+    },
+    {
+      "word": "basah",
+      "start": 28.42,
+      "end": 28.78
+    },
+    {
+      "word": "sungai",
+      "start": 28.78,
+      "end": 29.06
+    },
+    {
+      "word": "Seine.",
+      "start": 29.06,
+      "end": 29.86
+    },
+    {
+      "word": "Pekerja",
+      "start": 30,
+      "end": 30.56
+    },
+    {
+      "word": "menenggelamkan",
+      "start": 30.56,
+      "end": 31.36
+    },
+    {
+      "word": "caisson",
+      "start": 31.36,
+      "end": 31.7
+    },
+    {
+      "word": "besi",
+      "start": 31.7,
+      "end": 32.08
+    },
+    {
+      "word": "bertekanan",
+      "start": 32.08,
+      "end": 32.62
+    },
+    {
+      "word": "udara",
+      "start": 32.62,
+      "end": 33.1
+    },
+    {
+      "word": "15",
+      "start": 33.1,
+      "end": 33.72
+    },
+    {
+      "word": "meter",
+      "start": 33.72,
+      "end": 34.06
+    },
+    {
+      "word": "ke",
+      "start": 34.06,
+      "end": 34.4
+    },
+    {
+      "word": "bawah",
+      "start": 34.4,
+      "end": 34.64
+    },
+    {
+      "word": "agar",
+      "start": 34.64,
+      "end": 35.14
+    },
+    {
+      "word": "galian",
+      "start": 35.14,
+      "end": 35.42
+    },
+    {
+      "word": "tetap",
+      "start": 35.42,
+      "end": 35.7
+    },
+    {
+      "word": "kering.",
+      "start": 35.7,
+      "end": 36.34
+    },
+    {
+      "word": "Di",
+      "start": 37.08,
+      "end": 37.26
+    },
+    {
+      "word": "atas",
+      "start": 37.26,
+      "end": 37.46
+    },
+    {
+      "word": "pondasi",
+      "start": 37.46,
+      "end": 37.84
+    },
+    {
+      "word": "miring",
+      "start": 37.84,
+      "end": 38.14
+    },
+    {
+      "word": "54",
+      "start": 38.14,
+      "end": 38.8
+    },
+    {
+      "word": "derajat,",
+      "start": 38.8,
+      "end": 39.9
+    },
+    {
+      "word": "donkrak",
+      "start": 39.9,
+      "end": 40.26
+    },
+    {
+      "word": "hidrolik",
+      "start": 40.26,
+      "end": 40.8
+    },
+    {
+      "word": "800",
+      "start": 40.8,
+      "end": 41.4
+    },
+    {
+      "word": "ton",
+      "start": 41.4,
+      "end": 41.72
+    },
+    {
+      "word": "menyetel",
+      "start": 41.72,
+      "end": 42.5
+    },
+    {
+      "word": "keempat",
+      "start": 42.5,
+      "end": 42.92
+    },
+    {
+      "word": "kaki",
+      "start": 42.92,
+      "end": 43.24
+    },
+    {
+      "word": "sejajar.",
+      "start": 43.24,
+      "end": 43.78
+    },
+    {
+      "word": "Keempat",
+      "start": 44.88,
+      "end": 45.24
+    },
+    {
+      "word": "kaki",
+      "start": 45.24,
+      "end": 45.46
+    },
+    {
+      "word": "miring",
+      "start": 45.46,
+      "end": 45.82
+    },
+    {
+      "word": "awalnya",
+      "start": 45.82,
+      "end": 46.48
+    },
+    {
+      "word": "ditopang",
+      "start": 46.48,
+      "end": 47
+    },
+    {
+      "word": "menara",
+      "start": 47,
+      "end": 47.38
+    },
+    {
+      "word": "perancah",
+      "start": 47.38,
+      "end": 47.84
+    },
+    {
+      "word": "kayu.",
+      "start": 47.84,
+      "end": 48.18
+    },
+    {
+      "word": "Begitu",
+      "start": 48.86,
+      "end": 49.12
+    },
+    {
+      "word": "balok",
+      "start": 49.12,
+      "end": 49.42
+    },
+    {
+      "word": "sabuk",
+      "start": 49.42,
+      "end": 49.8
+    },
+    {
+      "word": "mengunci",
+      "start": 49.8,
+      "end": 50.28
+    },
+    {
+      "word": "lantai",
+      "start": 50.28,
+      "end": 50.56
+    },
+    {
+      "word": "pertama",
+      "start": 50.56,
+      "end": 51.04
+    },
+    {
+      "word": "di",
+      "start": 51.04,
+      "end": 51.3
+    },
+    {
+      "word": "57,6",
+      "start": 51.3,
+      "end": 52.54
+    },
+    {
+      "word": "meter,",
+      "start": 52.54,
+      "end": 53.48
+    },
+    {
+      "word": "rangka",
+      "start": 53.48,
+      "end": 53.76
+    },
+    {
+      "word": "menjadi",
+      "start": 53.76,
+      "end": 54.14
+    },
+    {
+      "word": "kaku",
+      "start": 54.14,
+      "end": 54.52
+    },
+    {
+      "word": "dan",
+      "start": 54.52,
+      "end": 54.86
+    },
+    {
+      "word": "lengkungan",
+      "start": 54.86,
+      "end": 55.46
+    },
+    {
+      "word": "dekoratif",
+      "start": 55.46,
+      "end": 56.02
+    },
+    {
+      "word": "dipasang",
+      "start": 56.02,
+      "end": 56.5
+    },
+    {
+      "word": "di",
+      "start": 56.5,
+      "end": 56.68
+    },
+    {
+      "word": "bawahnya.",
+      "start": 56.68,
+      "end": 57
+    },
+    {
+      "word": "Lebih",
+      "start": 57.02,
+      "end": 58.22
+    },
+    {
+      "word": "tinggi",
+      "start": 58.22,
+      "end": 58.42
+    },
+    {
+      "word": "lagi,",
+      "start": 58.42,
+      "end": 59.18
+    },
+    {
+      "word": "4",
+      "start": 59.18,
+      "end": 59.5
+    },
+    {
+      "word": "direct",
+      "start": 59.5,
+      "end": 59.78
+    },
+    {
+      "word": "uap",
+      "start": 59.78,
+      "end": 60.1
+    },
+    {
+      "word": "merambat",
+      "start": 60.1,
+      "end": 60.56
+    },
+    {
+      "word": "langsung",
+      "start": 60.56,
+      "end": 61
+    },
+    {
+      "word": "di",
+      "start": 61,
+      "end": 61.26
+    },
+    {
+      "word": "rel",
+      "start": 61.26,
+      "end": 61.38
+    },
+    {
+      "word": "dalam",
+      "start": 61.38,
+      "end": 61.66
+    },
+    {
+      "word": "kaki",
+      "start": 61.66,
+      "end": 61.86
+    },
+    {
+      "word": "miring",
+      "start": 61.875,
+      "end": 62.155
+    },
+    {
+      "word": "Mengangkat",
+      "start": 62.695,
+      "end": 63.215
+    },
+    {
+      "word": "modul",
+      "start": 63.215,
+      "end": 63.614998
+    },
+    {
+      "word": "rangka",
+      "start": 63.614998,
+      "end": 64.055
+    },
+    {
+      "word": "kisi",
+      "start": 64.055,
+      "end": 64.435
+    },
+    {
+      "word": "demi",
+      "start": 64.435,
+      "end": 64.695
+    },
+    {
+      "word": "kisi",
+      "start": 64.695,
+      "end": 64.994995
+    },
+    {
+      "word": "hingga",
+      "start": 64.994995,
+      "end": 65.415
+    },
+    {
+      "word": "lantai",
+      "start": 65.415,
+      "end": 65.715
+    },
+    {
+      "word": "kedua",
+      "start": 65.715,
+      "end": 66.034996
+    },
+    {
+      "word": "di",
+      "start": 66.034996,
+      "end": 66.295
+    },
+    {
+      "word": "115",
+      "start": 66.295,
+      "end": 66.975
+    },
+    {
+      "word": "meter",
+      "start": 66.975,
+      "end": 67.435
+    },
+    {
+      "word": "Seluruh",
+      "start": 68.635,
+      "end": 69.095
+    },
+    {
+      "word": "sambungan",
+      "start": 69.095,
+      "end": 69.795
+    },
+    {
+      "word": "diikat",
+      "start": 69.795,
+      "end": 70.375
+    },
+    {
+      "word": "2,5",
+      "start": 70.375,
+      "end": 71.115
+    },
+    {
+      "word": "juta",
+      "start": 71.115,
+      "end": 71.494995
+    },
+    {
+      "word": "paku",
+      "start": 71.494995,
+      "end": 71.755
+    },
+    {
+      "word": "keling",
+      "start": 71.755,
+      "end": 72.115
+    },
+    {
+      "word": "Paku",
+      "start": 72.915,
+      "end": 73.215
+    },
+    {
+      "word": "dipanaskan",
+      "start": 73.215,
+      "end": 73.775
+    },
+    {
+      "word": "900",
+      "start": 73.775,
+      "end": 74.415
+    },
+    {
+      "word": "derajat,",
+      "start": 74.415,
+      "end": 75.595
+    },
+    {
+      "word": "dipalu",
+      "start": 75.595,
+      "end": 75.935
+    },
+    {
+      "word": "membentuk",
+      "start": 75.935,
+      "end": 76.375
+    },
+    {
+      "word": "kubar",
+      "start": 76.375,
+      "end": 76.835
+    },
+    {
+      "word": "Lalu",
+      "start": 76.655,
+      "end": 77.475
+    },
+    {
+      "word": "saat",
+      "start": 77.475,
+      "end": 77.695
+    },
+    {
+      "word": "mendingin,",
+      "start": 77.695,
+      "end": 78.415
+    },
+    {
+      "word": "logamnya",
+      "start": 78.415,
+      "end": 78.895
+    },
+    {
+      "word": "menyusut",
+      "start": 78.895,
+      "end": 79.215
+    },
+    {
+      "word": "kuat,",
+      "start": 79.215,
+      "end": 79.915
+    },
+    {
+      "word": "menjepit",
+      "start": 79.915,
+      "end": 80.215
+    },
+    {
+      "word": "plat",
+      "start": 80.215,
+      "end": 80.475
+    },
+    {
+      "word": "besi",
+      "start": 80.475,
+      "end": 80.755
+    },
+    {
+      "word": "makin",
+      "start": 80.755,
+      "end": 81.035
+    },
+    {
+      "word": "rapat",
+      "start": 81.035,
+      "end": 81.415
+    },
+    {
+      "word": "Lengkungan",
+      "start": 83.415,
+      "end": 83.935
+    },
+    {
+      "word": "menara",
+      "start": 83.935,
+      "end": 84.175
+    },
+    {
+      "word": "ini",
+      "start": 84.175,
+      "end": 84.435
+    },
+    {
+      "word": "dihitung",
+      "start": 84.435,
+      "end": 84.755
+    },
+    {
+      "word": "khusus",
+      "start": 84.755,
+      "end": 85.115
+    },
+    {
+      "word": "melawan",
+      "start": 85.115,
+      "end": 85.494995
+    },
+    {
+      "word": "badai",
+      "start": 85.494995,
+      "end": 85.854996
+    },
+    {
+      "word": "angin",
+      "start": 85.854996,
+      "end": 86.195
+    },
+    {
+      "word": "Kurufa",
+      "start": 86.955,
+      "end": 87.335
+    },
+    {
+      "word": "kakinya",
+      "start": 87.335,
+      "end": 87.655
+    },
+    {
+      "word": "mengalihkan",
+      "start": 87.655,
+      "end": 88.255
+    },
+    {
+      "word": "dorongan",
+      "start": 88.255,
+      "end": 88.615
+    },
+    {
+      "word": "angin",
+      "start": 88.615,
+      "end": 88.915
+    },
+    {
+      "word": "menjadi",
+      "start": 88.915,
+      "end": 89.335
+    },
+    {
+      "word": "gaya",
+      "start": 89.335,
+      "end": 89.595
+    },
+    {
+      "word": "tekan",
+      "start": 89.595,
+      "end": 89.835
+    },
+    {
+      "word": "lurus",
+      "start": 89.835,
+      "end": 90.235
+    },
+    {
+      "word": "ke",
+      "start": 90.235,
+      "end": 90.41499
+    },
+    {
+      "word": "tanah.",
+      "start": 90.41499,
+      "end": 91.274994
+    },
+    {
+      "word": "Kisi",
+      "start": 91.755,
+      "end": 91.975
+    },
+    {
+      "word": "terbukanya",
+      "start": 91.975,
+      "end": 92.494995
+    },
+    {
+      "word": "membiarkan",
+      "start": 92.494995,
+      "end": 92.955
+    },
+    {
+      "word": "angin",
+      "start": 92.955,
+      "end": 93.315
+    },
+    {
+      "word": "menembus,",
+      "start": 93.315,
+      "end": 94.335
+    },
+    {
+      "word": "sehingga",
+      "start": 94.395004,
+      "end": 94.655
+    },
+    {
+      "word": "puncak",
+      "start": 94.655,
+      "end": 94.975
+    },
+    {
+      "word": "menara",
+      "start": 94.975,
+      "end": 95.315
+    },
+    {
+      "word": "hanya",
+      "start": 95.315,
+      "end": 95.615
+    },
+    {
+      "word": "bergoyang",
+      "start": 95.615,
+      "end": 96.055
+    },
+    {
+      "word": "sekitar",
+      "start": 96.055,
+      "end": 96.455
+    },
+    {
+      "word": "10",
+      "start": 96.455,
+      "end": 96.975
+    },
+    {
+      "word": "cm",
+      "start": 96.975,
+      "end": 97.475
+    },
+    {
+      "word": "saat",
+      "start": 97.475,
+      "end": 97.895004
+    },
+    {
+      "word": "badai.",
+      "start": 97.895004,
+      "end": 98.315
+    },
+    {
+      "word": "Di",
+      "start": 100.295,
+      "end": 100.455
+    },
+    {
+      "word": "dalam",
+      "start": 100.455,
+      "end": 100.634995
+    },
+    {
+      "word": "kaki",
+      "start": 100.634995,
+      "end": 100.975
+    },
+    {
+      "word": "yang",
+      "start": 100.975,
+      "end": 101.134995
+    },
+    {
+      "word": "melengkung,",
+      "start": 101.134995,
+      "end": 102.115
+    },
+    {
+      "word": "lift",
+      "start": 102.115,
+      "end": 102.255
+    },
+    {
+      "word": "hidrolik",
+      "start": 102.255,
+      "end": 102.774994
+    },
+    {
+      "word": "berkabin",
+      "start": 102.774994,
+      "end": 103.175
+    },
+    {
+      "word": "ganda",
+      "start": 103.175,
+      "end": 103.535
+    },
+    {
+      "word": "meluncur",
+      "start": 103.535,
+      "end": 104.155
+    },
+    {
+      "word": "di",
+      "start": 104.155,
+      "end": 104.41499
+    },
+    {
+      "word": "rel",
+      "start": 104.41499,
+      "end": 104.555
+    },
+    {
+      "word": "miring.",
+      "start": 104.555,
+      "end": 104.895004
+    },
+    {
+      "word": "Mekanisme",
+      "start": 105.715,
+      "end": 106.075
+    },
+    {
+      "word": "penyeimbangnya",
+      "start": 106.075,
+      "end": 106.795
+    },
+    {
+      "word": "menjaga",
+      "start": 106.795,
+      "end": 107.235
+    },
+    {
+      "word": "lantai",
+      "start": 107.235,
+      "end": 107.494995
+    },
+    {
+      "word": "kabin",
+      "start": 107.494995,
+      "end": 107.774994
+    },
+    {
+      "word": "tetap",
+      "start": 107.774994,
+      "end": 108.095
+    },
+    {
+      "word": "datar",
+      "start": 108.095,
+      "end": 108.515
+    },
+    {
+      "word": "saat",
+      "start": 108.515,
+      "end": 108.955
+    },
+    {
+      "word": "sudut",
+      "start": 108.955,
+      "end": 109.215
+    },
+    {
+      "word": "kaki",
+      "start": 109.215,
+      "end": 109.494995
+    },
+    {
+      "word": "makin",
+      "start": 109.494995,
+      "end": 109.815
+    },
+    {
+      "word": "tegak.",
+      "start": 109.815,
+      "end": 110.155
+    },
+    {
+      "word": "Maret",
+      "start": 112.515,
+      "end": 112.91499
+    },
+    {
+      "word": "1889,",
+      "start": 112.91499,
+      "end": 115.735
+    },
+    {
+      "word": "puncak",
+      "start": 115.735,
+      "end": 116.075
+    },
+    {
+      "word": "300",
+      "start": 116.075,
+      "end": 116.535
+    },
+    {
+      "word": "meter",
+      "start": 116.535,
+      "end": 116.755
+    },
+    {
+      "word": "pun",
+      "start": 116.755,
+      "end": 117.015
+    },
+    {
+      "word": "tercapai.",
+      "start": 117.015,
+      "end": 118.134995
+    },
+    {
+      "word": "Direncanakan",
+      "start": 118.615,
+      "end": 119.115
+    },
+    {
+      "word": "berdiri",
+      "start": 119.115,
+      "end": 119.455
+    },
+    {
+      "word": "20",
+      "start": 119.455,
+      "end": 119.774994
+    },
+    {
+      "word": "tahun,",
+      "start": 119.774994,
+      "end": 120.735
+    },
+    {
+      "word": "struktur",
+      "start": 120.735,
+      "end": 121.075
+    },
+    {
+      "word": "besi",
+      "start": 121.075,
+      "end": 121.395004
+    },
+    {
+      "word": "tempa",
+      "start": 121.395004,
+      "end": 121.575
+    },
+    {
+      "word": "ini",
+      "start": 121.575,
+      "end": 121.755005
+    },
+    {
+      "word": "terus",
+      "start": 121.755005,
+      "end": 121.994995
+    },
+    {
+      "word": "menyala",
+      "start": 121.994995,
+      "end": 122.475006
+    },
+    {
+      "word": "melampaui",
+      "start": 122.475006,
+      "end": 123.494995
+    },
+    {
+      "word": "satu",
+      "start": 123.494995,
+      "end": 123.715
+    },
+    {
+      "word": "abad.",
+      "start": 123.715,
+      "end": 124.475006
+    }
+  ],
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0,
+      "end": 5.68,
+      "text": " Tahun 1889, belum ada bangunan manusia yang menembus 300 meter.",
+      "tokens": [
+        50365,
+        31027,
+        409,
+        2443,
+        21115,
+        11,
+        48532,
+        11063,
+        8550,
+        409,
+        282,
+        21550,
+        654,
+        5581,
+        1706,
+        443,
+        21441,
+        6641,
+        9255,
+        13,
+        50649
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.105671614,
+      "compression_ratio": 1.4424778,
+      "no_speech_prob": 0.005130768
+    },
+    {
+      "id": 1,
+      "seek": 0,
+      "start": 6.64,
+      "end": 11.08,
+      "text": " Di tepi sungai Seine, kerangka besi ini selesai dalam 26 bulan.",
+      "tokens": [
+        50697,
+        8789,
+        535,
+        22630,
+        18829,
+        1301,
+        1100,
+        533,
+        11,
+        19377,
+        656,
+        2330,
+        4097,
+        72,
+        7408,
+        5851,
+        279,
+        1301,
+        23063,
+        7551,
+        6493,
+        282,
+        13,
+        50919
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.105671614,
+      "compression_ratio": 1.4424778,
+      "no_speech_prob": 0.005130768
+    },
+    {
+      "id": 2,
+      "seek": 0,
+      "start": 12.3,
+      "end": 15.16,
+      "text": " Rahasia kecepatannya ada di pabrik Levalois-Perret.",
+      "tokens": [
+        50980,
+        17844,
+        25251,
+        803,
+        384,
+        11584,
+        24225,
+        11063,
+        1026,
+        280,
+        455,
+        14456,
+        1456,
+        3337,
+        7376,
+        12,
+        47,
+        260,
+        1505,
+        13,
+        51123
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.105671614,
+      "compression_ratio": 1.4424778,
+      "no_speech_prob": 0.005130768
+    },
+    {
+      "id": 3,
+      "seek": 0,
+      "start": 15.98,
+      "end": 25.619999,
+      "text": " 18.038 komponen besi tempa dipotong dan dilubangi dengan ketelitian 0,1 mm, total 7.300 ton.",
+      "tokens": [
+        51164,
+        2443,
+        13,
+        11592,
+        23,
+        5207,
+        79,
+        32923,
+        4097,
+        72,
+        1383,
+        4306,
+        10460,
+        310,
+        556,
+        3277,
+        11504,
+        836,
+        43481,
+        13877,
+        14979,
+        338,
+        270,
+        952,
+        1958,
+        11,
+        16,
+        11169,
+        11,
+        3217,
+        1614,
+        13,
+        12566,
+        2952,
+        13,
+        51646
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.105671614,
+      "compression_ratio": 1.4424778,
+      "no_speech_prob": 0.005130768
+    },
+    {
+      "id": 4,
+      "seek": 0,
+      "start": 26.22,
+      "end": 29.38,
+      "text": " Dua kaki barat berdiri di lumpur basah sungai Seine.",
+      "tokens": [
+        51676,
+        413,
+        4398,
+        350,
+        7421,
+        2159,
+        267,
+        5948,
+        67,
+        12988,
+        1026,
+        25551,
+        374,
+        987,
+        545,
+        18829,
+        1301,
+        1100,
+        533,
+        13,
+        51834
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.105671614,
+      "compression_ratio": 1.4424778,
+      "no_speech_prob": 0.005130768
+    },
+    {
+      "id": 5,
+      "seek": 3000,
+      "start": 30,
+      "end": 35.98,
+      "text": " Pekerja menenggelamkan caisson besi bertekanan udara 15 meter ke bawah agar galian tetap kering.",
+      "tokens": [
+        50365,
+        430,
+        25926,
+        2938,
+        1706,
+        1501,
+        10345,
+        335,
+        5225,
+        1335,
+        30472,
+        4097,
+        72,
+        50098,
+        916,
+        29915,
+        11727,
+        2419,
+        2119,
+        9255,
+        803,
+        40463,
+        545,
+        623,
+        289,
+        7660,
+        952,
+        23319,
+        569,
+        350,
+        1794,
+        13,
+        50664
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.069667324,
+      "compression_ratio": 1.5245901,
+      "no_speech_prob": 0.0024375916
+    },
+    {
+      "id": 6,
+      "seek": 3000,
+      "start": 37.06,
+      "end": 43.78,
+      "text": " Di atas pondasi miring 54 derajat, donkrak hidrolik 800 ton menyetel keempat kaki sejajar.",
+      "tokens": [
+        50718,
+        8789,
+        412,
+        296,
+        17384,
+        8483,
+        3149,
+        278,
+        20793,
+        1163,
+        1805,
+        267,
+        11,
+        500,
+        74,
+        11272,
+        16253,
+        6623,
+        1035,
+        13083,
+        2952,
+        1706,
+        37180,
+        338,
+        803,
+        443,
+        11584,
+        350,
+        7421,
+        369,
+        73,
+        1805,
+        289,
+        13,
+        51054
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.069667324,
+      "compression_ratio": 1.5245901,
+      "no_speech_prob": 0.0024375916
+    },
+    {
+      "id": 7,
+      "seek": 3000,
+      "start": 44.86,
+      "end": 48.18,
+      "text": " Keempat kaki miring awalnya ditopang menara perancah kayu.",
+      "tokens": [
+        51108,
+        3189,
+        443,
+        11584,
+        350,
+        7421,
+        3149,
+        278,
+        1714,
+        38656,
+        6176,
+        404,
+        656,
+        1706,
+        2419,
+        680,
+        40835,
+        71,
+        12446,
+        84,
+        13,
+        51274
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.069667324,
+      "compression_ratio": 1.5245901,
+      "no_speech_prob": 0.0024375916
+    },
+    {
+      "id": 8,
+      "seek": 56,
+      "start": 48.28,
+      "end": 67.515,
+      "text": " Begitu balok sabuk mengunci lantai pertama di 57 meter rangka menjadi kaku dan lengkungan dekoratif dipasang di bawahnya Lebih tinggi lagi 4 direct uap merambat langsung di rel dalam kaki miring Mengangkat modul rangka kisi demi kisi hingga lantai kedua di 115 meter",
+      "tokens": [
+        51279,
+        879,
+        70,
+        6380,
+        3119,
+        453,
+        5560,
+        2034,
+        15330,
+        11228,
+        287,
+        394,
+        1301,
+        49109,
+        1026,
+        21423,
+        11,
+        21,
+        9255,
+        11,
+        32434,
+        2330,
+        39964,
+        350,
+        15803,
+        3277,
+        35044,
+        40100,
+        282,
+        368,
+        19339,
+        36850,
+        10460,
+        296,
+        656,
+        1026,
+        40463,
+        545,
+        7457,
+        13,
+        51716,
+        50365,
+        19437,
+        4247,
+        17922,
+        7834,
+        17742,
+        11,
+        1017,
+        2047,
+        344,
+        569,
+        3551,
+        2173,
+        267,
+        2265,
+        32052,
+        1026,
+        1039,
+        23063,
+        350,
+        7421,
+        3149,
+        278,
+        50624,
+        50624,
+        29090,
+        656,
+        20876,
+        1072,
+        425,
+        32434,
+        2330,
+        350,
+        8021,
+        42188,
+        350,
+        8021,
+        24895,
+        3680,
+        287,
+        394,
+        1301,
+        42472,
+        4398,
+        1026,
+        39436,
+        9255,
+        50891
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.07309672,
+      "compression_ratio": 1.5596708,
+      "no_speech_prob": 0.0029144287
+    },
+    {
+      "id": 9,
+      "seek": 56,
+      "start": 67.515,
+      "end": 72.134995,
+      "text": " Seluruh sambungan diikat 2,5 juta paku keling",
+      "tokens": [
+        50891,
+        10736,
+        374,
+        3232,
+        47822,
+        1063,
+        282,
+        1026,
+        36300,
+        568,
+        11,
+        20,
+        361,
+        12093,
+        280,
+        15803,
+        803,
+        1688,
+        51122
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.07309672,
+      "compression_ratio": 1.5596708,
+      "no_speech_prob": 0.0029144287
+    },
+    {
+      "id": 10,
+      "seek": 56,
+      "start": 72.134995,
+      "end": 76.835,
+      "text": " Paku dipanaskan 900 derajat, dipalu membentuk kubar",
+      "tokens": [
+        51122,
+        11543,
+        84,
+        10460,
+        282,
+        3863,
+        282,
+        22016,
+        1163,
+        1805,
+        267,
+        11,
+        10460,
+        4929,
+        27942,
+        317,
+        2034,
+        350,
+        836,
+        289,
+        51357
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.07309672,
+      "compression_ratio": 1.5596708,
+      "no_speech_prob": 0.0029144287
+    },
+    {
+      "id": 11,
+      "seek": 56,
+      "start": 76.835,
+      "end": 81.455,
+      "text": " Lalu saat mendingin, logamnya menyusut kuat, menjepit plat besi makin rapat",
+      "tokens": [
+        51357,
+        441,
+        4929,
+        23369,
+        275,
+        2029,
+        259,
+        11,
+        3565,
+        335,
+        7457,
+        46975,
+        301,
+        325,
+        17807,
+        267,
+        11,
+        1706,
+        73,
+        595,
+        270,
+        3403,
+        4097,
+        72,
+        963,
+        259,
+        5099,
+        267,
+        51588
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.07309672,
+      "compression_ratio": 1.5596708,
+      "no_speech_prob": 0.0029144287
+    },
+    {
+      "id": 12,
+      "seek": 56,
+      "start": 81.455,
+      "end": 86.235,
+      "text": " Lengkungan menara ini dihitung khusus melawan badai angin",
+      "tokens": [
+        51588,
+        441,
+        1501,
+        40100,
+        282,
+        1706,
+        2419,
+        7408,
+        1026,
+        71,
+        35563,
+        7168,
+        301,
+        301,
+        4795,
+        41814,
+        1578,
+        1301,
+        364,
+        1494,
+        51827
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.07309672,
+      "compression_ratio": 1.5596708,
+      "no_speech_prob": 0.0029144287
+    },
+    {
+      "id": 13,
+      "seek": 2980,
+      "start": 86.235,
+      "end": 90.795,
+      "text": " Kurufa kakinya mengalihkan dorongan angin menjadi gaya tekan lurus ke tanah.",
+      "tokens": [
+        50365,
+        16481,
+        2947,
+        64,
+        350,
+        12709,
+        3016,
+        15330,
+        304,
+        4247,
+        5225,
+        26313,
+        556,
+        282,
+        364,
+        1494,
+        39964,
+        290,
+        4427,
+        535,
+        5225,
+        35583,
+        301,
+        803,
+        7603,
+        545,
+        13,
+        50593
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.122463346,
+      "compression_ratio": 1.5964125,
+      "no_speech_prob": 0.0016613007
+    },
+    {
+      "id": 14,
+      "seek": 2980,
+      "start": 91.735,
+      "end": 93.854996,
+      "text": " Kisi terbukanya membiarkan angin menembus,",
+      "tokens": [
+        50640,
+        591,
+        8021,
+        1796,
+        65,
+        2034,
+        8791,
+        1334,
+        5614,
+        45173,
+        364,
+        1494,
+        1706,
+        443,
+        21441,
+        11,
+        50746
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.122463346,
+      "compression_ratio": 1.5964125,
+      "no_speech_prob": 0.0016613007
+    },
+    {
+      "id": 15,
+      "seek": 2980,
+      "start": 94.315,
+      "end": 98.315,
+      "text": " sehingga puncak menara hanya bergoyang sekitar 10 cm saat badai.",
+      "tokens": [
+        50769,
+        369,
+        571,
+        3680,
+        4468,
+        27481,
+        1706,
+        2419,
+        46291,
+        5948,
+        70,
+        939,
+        656,
+        17215,
+        3981,
+        1266,
+        14668,
+        23369,
+        1578,
+        1301,
+        13,
+        50969
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.122463346,
+      "compression_ratio": 1.5964125,
+      "no_speech_prob": 0.0016613007
+    },
+    {
+      "id": 16,
+      "seek": 2980,
+      "start": 100.255,
+      "end": 104.91499,
+      "text": " Di dalam kaki yang melengkung, lift hidrolik berkabin ganda meluncur di rel miring.",
+      "tokens": [
+        51066,
+        8789,
+        23063,
+        350,
+        7421,
+        5581,
+        4795,
+        1501,
+        40100,
+        11,
+        5533,
+        16253,
+        6623,
+        1035,
+        5948,
+        74,
+        455,
+        259,
+        290,
+        5575,
+        4795,
+        409,
+        14112,
+        1026,
+        1039,
+        3149,
+        278,
+        13,
+        51299
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.122463346,
+      "compression_ratio": 1.5964125,
+      "no_speech_prob": 0.0016613007
+    },
+    {
+      "id": 17,
+      "seek": 2980,
+      "start": 105.675,
+      "end": 110.175,
+      "text": " Mekanisme penyeimbangnya menjaga lantai kabin tetap datar saat sudut kaki makin tegak.",
+      "tokens": [
+        51337,
+        376,
+        916,
+        282,
+        16415,
+        3435,
+        1200,
+        17306,
+        656,
+        7457,
+        1706,
+        73,
+        9286,
+        287,
+        394,
+        1301,
+        27835,
+        259,
+        23319,
+        569,
+        1137,
+        289,
+        23369,
+        3707,
+        325,
+        350,
+        7421,
+        963,
+        259,
+        535,
+        70,
+        514,
+        13,
+        51562
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.122463346,
+      "compression_ratio": 1.5964125,
+      "no_speech_prob": 0.0016613007
+    },
+    {
+      "id": 18,
+      "seek": 5374,
+      "start": 110.175,
+      "end": 117.655,
+      "text": " Maret 1889, puncak 300 meter pun tercapai.",
+      "tokens": [
+        50365,
+        376,
+        11298,
+        2443,
+        21115,
+        11,
+        4468,
+        27481,
+        6641,
+        9255,
+        4468,
+        1796,
+        9485,
+        1301,
+        13,
+        50739
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.07015495,
+      "compression_ratio": 1.1981982,
+      "no_speech_prob": 0.000310421
+    },
+    {
+      "id": 19,
+      "seek": 5374,
+      "start": 118.555,
+      "end": 123.994995,
+      "text": " Direncanakan berdiri 20 tahun, struktur besi tempa ini terus menyala melampaui satu abad.",
+      "tokens": [
+        50784,
+        5822,
+        77,
+        7035,
+        14910,
+        5948,
+        67,
+        12988,
+        945,
+        34656,
+        11,
+        342,
+        31543,
+        4097,
+        72,
+        1383,
+        4306,
+        7408,
+        35977,
+        46975,
+        5159,
+        4795,
+        1215,
+        1459,
+        72,
+        27679,
+        410,
+        345,
+        13,
+        51056
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.07015495,
+      "compression_ratio": 1.1981982,
+      "no_speech_prob": 0.000310421
+    }
+  ]
+}
