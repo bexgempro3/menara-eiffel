@@ -77,8 +77,9 @@ jobs:
           restore-keys: |
             cinecode-deps-${{ runner.os }}-
 
-      - name: Install Node dependencies & Chromium
+      - name: Install FFmpeg, Node dependencies & Chromium
         run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           npm install --no-audit --no-fund
           npx playwright-core install chromium-headless-shell --with-deps
 
@@ -113,6 +114,9 @@ jobs:
           pattern: chunk-*
           path: out/chunks
           merge-multiple: true
+
+      - name: Install FFmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
 
       - name: Concatenate Chunks & Mux Audio (-14 LUFS Two-Pass Loudnorm)
         run: |
