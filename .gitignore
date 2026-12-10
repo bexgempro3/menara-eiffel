@@ -6,6 +6,8 @@ out/chunks/
 out/video.mp4
 out/film.mp4
 out/lookdev/*.jpg
+out/lookdev/downloaded/
 out/qa/*.jpg
 out/qa/closeups/*.jpg
+out/qa/downloaded/
 .DS_Store
