@@ -1,0 +1,253 @@
+{
+  "dur": 128,
+  "ev": [
+    {
+      "t": 0,
+      "d": 12.4,
+      "type": "amb_dawn_paris",
+      "v": 0.95
+    },
+    {
+      "t": 2.2,
+      "d": 2.6,
+      "type": "blueprint_resolve",
+      "v": 0.85,
+      "pan": 0
+    },
+    {
+      "t": 11.9,
+      "d": 14.9,
+      "type": "amb_construction_day",
+      "v": 0.85
+    },
+    {
+      "t": 14.8,
+      "type": "metal_lock",
+      "v": 0.82,
+      "pan": -0.35
+    },
+    {
+      "t": 17.6,
+      "type": "metal_lock",
+      "v": 0.86,
+      "pan": -0.11666666666666667
+    },
+    {
+      "t": 20.4,
+      "type": "metal_lock",
+      "v": 0.8999999999999999,
+      "pan": 0.11666666666666664
+    },
+    {
+      "t": 23.1,
+      "type": "metal_lock",
+      "v": 0.94,
+      "pan": 0.35
+    },
+    {
+      "t": 26.4,
+      "d": 18.5,
+      "type": "amb_underground_caisson",
+      "v": 1
+    },
+    {
+      "t": 28.4,
+      "d": 8.2,
+      "type": "air_pressure",
+      "v": 0.78,
+      "pan": -0.25
+    },
+    {
+      "t": 30.2,
+      "d": 5.5,
+      "type": "water_seep",
+      "v": 0.62,
+      "pan": -0.45
+    },
+    {
+      "t": 37.5,
+      "d": 5.6,
+      "type": "hydraulic_press",
+      "v": 0.92,
+      "pan": 0.12
+    },
+    {
+      "t": 44.5,
+      "d": 38.5,
+      "type": "amb_construction_day",
+      "v": 0.95
+    },
+    {
+      "t": 45.8,
+      "d": 2.8,
+      "type": "wood_creak",
+      "v": 0.72,
+      "pan": -0.18
+    },
+    {
+      "t": 49.6,
+      "type": "girder_seat",
+      "v": 0.96,
+      "pan": 0
+    },
+    {
+      "t": 52.4,
+      "type": "girder_seat",
+      "v": 0.88,
+      "pan": 0.22
+    },
+    {
+      "t": 55.1,
+      "type": "arch_lock",
+      "v": 0.9,
+      "pan": 0
+    },
+    {
+      "t": 58.6,
+      "type": "crane_ratchet",
+      "v": 0.82,
+      "pan": -0.12
+    },
+    {
+      "t": 60.4,
+      "d": 6.4,
+      "type": "winch_cable",
+      "v": 0.8,
+      "pan": 0.08
+    },
+    {
+      "t": 61.5,
+      "d": 1.6,
+      "type": "steam_puff",
+      "v": 0.76,
+      "pan": -0.28
+    },
+    {
+      "t": 63.2,
+      "type": "crane_ratchet",
+      "v": 0.85,
+      "pan": 0.14
+    },
+    {
+      "t": 66,
+      "type": "crane_ratchet",
+      "v": 0.88,
+      "pan": 0
+    },
+    {
+      "t": 73.44999999999999,
+      "type": "rivet_insert",
+      "v": 0.75,
+      "pan": 0
+    },
+    {
+      "t": 75.85,
+      "type": "rivet_hammer",
+      "v": 0.92,
+      "pan": -0.08
+    },
+    {
+      "t": 76.65,
+      "type": "rivet_hammer",
+      "v": 0.9600000000000001,
+      "pan": 0
+    },
+    {
+      "t": 77.45,
+      "type": "rivet_hammer",
+      "v": 1,
+      "pan": 0.08
+    },
+    {
+      "t": 78,
+      "d": 3.4,
+      "type": "metal_sizzle",
+      "v": 0.78,
+      "pan": 0
+    },
+    {
+      "t": 82.6,
+      "d": 17.3,
+      "type": "amb_storm_wind",
+      "v": 1
+    },
+    {
+      "t": 84.8,
+      "d": 3.6,
+      "type": "wind_gust",
+      "v": 0.95,
+      "pan": -0.35
+    },
+    {
+      "t": 89.2,
+      "d": 2.2,
+      "type": "iron_creak",
+      "v": 0.65,
+      "pan": 0.15
+    },
+    {
+      "t": 92.2,
+      "d": 4.2,
+      "type": "wind_gust",
+      "v": 1,
+      "pan": 0.3
+    },
+    {
+      "t": 99.5,
+      "d": 11.9,
+      "type": "amb_dusk_paris",
+      "v": 0.85
+    },
+    {
+      "t": 100.4,
+      "d": 9.8,
+      "type": "hydraulic_glide",
+      "v": 0.82,
+      "pan": 0
+    },
+    {
+      "t": 102,
+      "d": 7.5,
+      "type": "lift_cable_hum",
+      "v": 0.68,
+      "pan": 0.18
+    },
+    {
+      "t": 112.2,
+      "d": 15.8,
+      "type": "amb_night_paris",
+      "v": 0.95
+    },
+    {
+      "t": 112.2,
+      "type": "light_ignite",
+      "v": 0.82,
+      "pan": -0.22
+    },
+    {
+      "t": 113.1,
+      "type": "light_ignite",
+      "v": 0.87,
+      "pan": -0.07333333333333333
+    },
+    {
+      "t": 114,
+      "type": "light_ignite",
+      "v": 0.9199999999999999,
+      "pan": 0.07333333333333333
+    },
+    {
+      "t": 114.9,
+      "type": "light_ignite",
+      "v": 0.97,
+      "pan": 0.22
+    },
+    {
+      "t": 115.2,
+      "d": 11.5,
+      "type": "beacon_hum",
+      "v": 0.52,
+      "pan": 0
+    }
+  ]
+}

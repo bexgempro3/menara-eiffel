@@ -50,9 +50,20 @@ jobs:
         env:
           REQ_CHUNKS: ${{ inputs.chunks }}
 
-      - name: Verify Audio Mix Exists
+      - name: Build Fresh Physics-Synced Audio Mix (CC0 + Python DSP)
         run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          python3 -m pip install --quiet numpy scipy soundfile
+          bash audio/fetch-sfx.sh
+          python3 audio/mix.py
           test -s audio/mix.wav
+
+      - name: Upload Audio Mix Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: audio-mix
+          path: audio/mix.wav
+          retention-days: 1
 
   render:
     needs: bundle
@@ -114,6 +125,12 @@ jobs:
           pattern: chunk-*
           path: out/chunks
           merge-multiple: true
+
+      - name: Download Audio Mix
+        uses: actions/download-artifact@v4
+        with:
+          name: audio-mix
+          path: audio
 
       - name: Install FFmpeg
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
