@@ -53,10 +53,11 @@ export function createCaissonRig({ ironTex, limestoneTex, soilTex, gravelTex }) 
   });
 
   const concreteMat = new THREE.MeshStandardMaterial({
-    color: 0x9c988e,
+    color: 0xb7b0a2,
+    map: limestoneTex.map,
     bumpMap: limestoneTex.bumpMap,
     bumpScale: 0.08,
-    roughness: 0.90,
+    roughness: 0.88,
   });
 
   const steelMat = new THREE.MeshStandardMaterial({
@@ -71,21 +72,26 @@ export function createCaissonRig({ ironTex, limestoneTex, soilTex, gravelTex }) 
     roughness: 0.28,
   });
 
-  // 1. Capped Underground Soil Cutaway Block (back half z in [-6, -0.4], left & right flanks)
-  const backSoil = new THREE.Mesh(new THREE.BoxGeometry(22, 17, 5.2), soilMat);
-  backSoil.position.set(0, -8.5, -3.2);
+  // 1. Capped Underground Soil Cutaway Block (extends deep to -25m so zero sky peeks below!)
+  const backSoil = new THREE.Mesh(new THREE.BoxGeometry(24, 25, 5.2), soilMat);
+  backSoil.position.set(0, -12.5, -3.2);
   backSoil.receiveShadow = true;
   root.add(backSoil);
 
-  const leftSoil = new THREE.Mesh(new THREE.BoxGeometry(7.2, 17, 2.2), soilMat);
-  leftSoil.position.set(-7.4, -8.5, -0.1);
+  const leftSoil = new THREE.Mesh(new THREE.BoxGeometry(8.2, 25, 2.2), soilMat);
+  leftSoil.position.set(-7.9, -12.5, -0.1);
   leftSoil.receiveShadow = true;
   root.add(leftSoil);
 
-  const rightSoil = new THREE.Mesh(new THREE.BoxGeometry(7.2, 17, 2.2), soilMat);
-  rightSoil.position.set(7.4, -8.5, -0.1);
+  const rightSoil = new THREE.Mesh(new THREE.BoxGeometry(8.2, 25, 2.2), soilMat);
+  rightSoil.position.set(7.9, -12.5, -0.1);
   rightSoil.receiveShadow = true;
   root.add(rightSoil);
+
+  const deepFloorSoil = new THREE.Mesh(new THREE.BoxGeometry(10, 9.5, 2.4), soilMat);
+  deepFloorSoil.position.set(0, -20.2, -0.1);
+  deepFloorSoil.receiveShadow = true;
+  root.add(deepFloorSoil);
 
   // Top Champ de Mars ground cap & riverbank embankment
   const topGround = new THREE.Mesh(new THREE.BoxGeometry(15.5, 0.45, 7.6), gravelMat);
@@ -201,20 +207,20 @@ export function createCaissonRig({ ironTex, limestoneTex, soilTex, gravelTex }) 
   root.add(concreteCore);
 
   // 4. Inclined 54-degree Masonry Pier Pedestal, Cast-Iron Shoe (Sabot) & Twin 800-Ton Hydraulic Jacks
-  const pedestal = new THREE.Mesh(new THREE.BoxGeometry(5.6, 2.2, 3.6), limestoneMat);
-  pedestal.position.set(0.3, 1.15, -0.2);
+  const pedestal = new THREE.Mesh(new THREE.BoxGeometry(6.4, 2.8, 3.8), limestoneMat);
+  pedestal.position.set(0.1, 1.35, -0.2);
   pedestal.castShadow = true;
   pedestal.receiveShadow = true;
   root.add(pedestal);
 
-  // Inclined masonry wedge at 54 degrees from horizontal (36 deg tilt from vertical)
+  // Inclined masonry wedge seated flush into pedestal at 54 degrees from horizontal
   const inclinePivot = new THREE.Group();
-  inclinePivot.position.set(0.2, 2.25, -0.2);
+  inclinePivot.position.set(0.35, 2.05, -0.2);
   inclinePivot.rotation.z = -((90 - 54) * Math.PI) / 180; // 54 deg inclination
   root.add(inclinePivot);
 
-  const stoneWedge = new THREE.Mesh(new THREE.BoxGeometry(4.2, 1.1, 3.2), limestoneMat);
-  stoneWedge.position.y = 0.45;
+  const stoneWedge = new THREE.Mesh(new THREE.BoxGeometry(4.4, 1.4, 3.3), limestoneMat);
+  stoneWedge.position.y = 0.22;
   stoneWedge.castShadow = true;
   inclinePivot.add(stoneWedge);
 

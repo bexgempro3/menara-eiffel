@@ -79,11 +79,18 @@ export function createSkyDomeMaterial() {
         float disc = smoothstep(0.9965, 0.9992, sunDot) * (1.0 - uStorm * 0.9) * (1.0 - uNight * 0.7);
         sky += uSunColor * (halo * 0.32 + disc * 0.9);
 
-        // Subtle Paris stars at night
-        if (uNight > 0.35 && h > 0.12) {
-          vec2 st = floor(d.xz / max(d.y, 0.15) * 140.0);
-          float star = step(0.9965, hash(st));
-          sky += vec3(0.85, 0.92, 1.0) * star * smoothstep(0.35, 0.95, uNight) * smoothstep(0.12, 0.45, h) * 0.75;
+        // Crisp pinpoint Paris stars at night (circular, never square pixels)
+        if (uNight > 0.35 && h > 0.14) {
+          vec2 uvS = d.xz / max(d.y, 0.22) * 55.0;
+          vec2 cell = floor(uvS);
+          vec2 f = fract(uvS) - 0.5;
+          float rnd = hash(cell);
+          if (rnd > 0.965) {
+            vec2 off = vec2(hash(cell + 13.7), hash(cell + 29.3)) - 0.5;
+            float dist = length(f - off * 0.55);
+            float star = smoothstep(0.11, 0.015, dist);
+            sky += vec3(0.88, 0.94, 1.0) * star * smoothstep(0.35, 0.95, uNight) * smoothstep(0.14, 0.45, h) * 0.8;
+          }
         }
 
         // Drifting layered clouds

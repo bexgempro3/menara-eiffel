@@ -97,18 +97,18 @@ export function createHydraulicLift({ ironTex }) {
       shaftStruts.push({ a: a1, b: b1, w: 0.13 });
     }
 
-    // Twin curved steel elevator guide rails
+    // Twin curved steel elevator guide rails seated cleanly UNDER the bogie wheels (zero cabin clipping!)
     for (const rz of [-0.95, 0.95]) {
       railStruts.push({
-        a: new THREE.Vector3(p0.x, p0.y, rz),
-        b: new THREE.Vector3(p1.x, p1.y, rz),
+        a: new THREE.Vector3(p0.x + 1.05, p0.y - 0.55, rz),
+        b: new THREE.Vector3(p1.x + 1.05, p1.y - 0.55, rz),
         w: 0.14,
       });
     }
     // Cross sleeper ties under rails
     railStruts.push({
-      a: new THREE.Vector3(p0.x - 0.15, p0.y, -1.1),
-      b: new THREE.Vector3(p0.x - 0.15, p0.y, 1.1),
+      a: new THREE.Vector3(p0.x + 1.15, p0.y - 0.65, -1.1),
+      b: new THREE.Vector3(p0.x + 1.15, p0.y - 0.65, 1.1),
       w: 0.09,
     });
   }
@@ -208,7 +208,8 @@ export function createHydraulicLift({ ironTex }) {
     const pt = trackPoint(u);
     const ang = trackAngle(u); // radians from +X
 
-    bogieGroup.position.copy(pt);
+    // Seat bogie squarely on top of the offset guide rails
+    bogieGroup.position.set(pt.x + 0.55, pt.y - 0.15, 0);
     bogieGroup.rotation.z = ang;
     // Gimbal counter-rotates exactly -ang so cabin floor remains strictly horizontal!
     cabinGimbal.rotation.z = -ang;

@@ -15,7 +15,7 @@ export function groundY(x, z) {
 /**
  * Hero Environment Asset 6: Champ de Mars, Seine River, Haussmann Paris, Scaffolding & Multi-Cluster Trees.
  */
-export function createParisEnvironment({ gravelTex, limestoneTex, timberTex, ironTex, contactTex }) {
+export function createParisEnvironment({ gravelTex, limestoneTex, timberTex, ironTex, haussmannTex, contactTex }) {
   const root = new THREE.Group();
   root.name = "parisEnvironment";
 
@@ -59,11 +59,13 @@ export function createParisEnvironment({ gravelTex, limestoneTex, timberTex, iro
     roughness: 0.48,
   });
 
-  const windowMat = new THREE.MeshStandardMaterial({
-    color: 0x2c3847,
+  const haussmannMat = new THREE.MeshStandardMaterial({
+    color: 0xffffff,
+    map: haussmannTex.map,
     emissive: new THREE.Color("#FFBA5C"),
+    emissiveMap: haussmannTex.emissiveMap,
     emissiveIntensity: 0.0,
-    roughness: 0.25,
+    roughness: 0.82,
   });
 
   const contactMat = new THREE.MeshBasicMaterial({
@@ -137,16 +139,11 @@ export function createParisEnvironment({ gravelTex, limestoneTex, timberTex, iro
     const bg = new THREE.Group();
     bg.position.set(b.x, 0, b.z);
 
-    const body = new THREE.Mesh(new THREE.BoxGeometry(b.w, b.h, b.d), limestoneMat);
+    const body = new THREE.Mesh(new THREE.BoxGeometry(b.w, b.h, b.d), haussmannMat);
     body.position.y = b.h * 0.5;
     body.castShadow = true;
     body.receiveShadow = true;
     bg.add(body);
-
-    // Recessed lit window band
-    const win = new THREE.Mesh(new THREE.BoxGeometry(b.w + 0.04, b.h * 0.48, b.d + 0.04), windowMat);
-    win.position.y = b.h * 0.52;
-    bg.add(win);
 
     // Classic sloped Mansard slate roof
     const mansard = new THREE.Mesh(new THREE.CylinderGeometry(b.w * 0.46, b.w * 0.66, 0.72, 4), roofMat);
@@ -327,7 +324,7 @@ export function createParisEnvironment({ gravelTex, limestoneTex, timberTex, iro
     if (sunColor) waterMat.uniforms.uSunColor.value.copy(sunColor);
     if (skyColor) waterMat.uniforms.uSkyColor.value.copy(skyColor);
 
-    windowMat.emissiveIntensity = nightGlow * 1.15;
+    haussmannMat.emissiveIntensity = nightGlow * 1.15;
 
     // Scaffolding visibility & smooth retraction
     const sa = clamp(scaffoldAlpha, 0, 1);

@@ -157,7 +157,7 @@ export function createLimestoneTextures(seed = 202) {
  * Stratified Parisian alluvial soil & gravel cutaway texture (15m depth).
  */
 export function createSoilStrataTextures(seed = 303) {
-  const S = 512;
+  const S = 1024;
   const rng = mulberry32(seed);
   const cMap = makeCanvas(S, S);
   const cBump = makeCanvas(S, S);
@@ -165,47 +165,105 @@ export function createSoilStrataTextures(seed = 303) {
   const b = cBump.getContext("2d");
 
   const grad = m.createLinearGradient(0, 0, 0, S);
-  grad.addColorStop(0.0, "#7C6D55"); // Champ de Mars fill
-  grad.addColorStop(0.18, "#6E5D46"); // Sandy loam
-  grad.addColorStop(0.46, "#4D5558"); // Waterlogged Seine silt
-  grad.addColorStop(0.76, "#5C564A"); // River gravel & cobbles
-  grad.addColorStop(1.0, "#7E786B"); // Deep limestone marl
+  grad.addColorStop(0.0, "#7A6B54"); // Champ de Mars fill
+  grad.addColorStop(0.20, "#6B5A45"); // Sandy loam
+  grad.addColorStop(0.48, "#475054"); // Waterlogged Seine silt
+  grad.addColorStop(0.76, "#585247"); // River gravel & cobbles
+  grad.addColorStop(1.0, "#6E685C"); // Deep limestone marl
   m.fillStyle = grad;
   m.fillRect(0, 0, S, S);
 
   b.fillStyle = "rgb(128,128,128)";
   b.fillRect(0, 0, S, S);
 
-  // Subtle wavy bedding streaks
-  for (let i = 0; i < 90; i++) {
+  // Fine natural sedimentary bedding lines
+  for (let i = 0; i < 160; i++) {
     const y0 = rng() * S;
-    m.strokeStyle = rng() > 0.5 ? "rgba(35,28,20,0.14)" : "rgba(205,190,165,0.10)";
-    m.lineWidth = 2 + rng() * 5;
+    m.strokeStyle = rng() > 0.5 ? "rgba(32,25,18,0.11)" : "rgba(205,190,165,0.08)";
+    m.lineWidth = 1.2 + rng() * 2.5;
     m.beginPath();
     for (let x = 0; x <= S; x += 32) {
-      const y = y0 + Math.sin(x * 0.02 + i) * 5;
+      const y = y0 + Math.sin(x * 0.015 + i * 0.7) * 4;
       if (x === 0) m.moveTo(x, y);
       else m.lineTo(x, y);
     }
     m.stroke();
   }
 
-  // Fine mineral pebbles & silt grain
-  for (let i = 0; i < 7500; i++) {
+  // Crisp fine-grained mineral sand & tiny gravel (zero blurry blobs!)
+  for (let i = 0; i < 26000; i++) {
     const x = rng() * S;
     const y = rng() * S;
-    const rad = y > S * 0.58 ? 1.2 + rng() * 3.0 : 1 + rng() * 1.6;
-    m.fillStyle = rng() > 0.45 ? "rgba(30,24,18,0.22)" : "rgba(218,205,180,0.18)";
-    m.beginPath();
-    m.arc(x, y, rad, 0, Math.PI * 2);
-    m.fill();
-    b.fillStyle = rng() > 0.5 ? "rgb(175,175,175)" : "rgb(90,90,90)";
-    b.fillRect(x, y, rad * 1.4, rad * 1.4);
+    const sz = y > S * 0.62 ? 1.0 + rng() * 2.2 : 0.8 + rng() * 1.4;
+    m.fillStyle = rng() > 0.48 ? "rgba(28,22,16,0.20)" : "rgba(222,210,188,0.16)";
+    m.fillRect(x, y, sz, sz);
+    b.fillStyle = rng() > 0.5 ? "rgb(168,168,168)" : "rgb(92,92,92)";
+    b.fillRect(x, y, sz, sz);
   }
 
   return {
     map: finalizeTex(cMap, true, 1, 1),
     bumpMap: finalizeTex(cBump, false, 1, 1),
+  };
+}
+
+/**
+ * Procedural Haussmann Parisian limestone building facade + emissive window mask for night.
+ */
+export function createHaussmannTextures(seed = 606) {
+  const S = 512;
+  const rng = mulberry32(seed);
+  const cMap = makeCanvas(S, S);
+  const cEm = makeCanvas(S, S);
+  const m = cMap.getContext("2d");
+  const em = cEm.getContext("2d");
+
+  m.fillStyle = "#D8CFC0";
+  m.fillRect(0, 0, S, S);
+  em.fillStyle = "#000000";
+  em.fillRect(0, 0, S, S);
+
+  // Subtle horizontal stone belt courses
+  const floors = 5;
+  const cols = 6;
+  const fH = S / floors;
+  const cW = S / cols;
+
+  for (let f = 0; f < floors; f++) {
+    const y = f * fH;
+    m.fillStyle = "rgba(110,98,82,0.35)";
+    m.fillRect(0, y, S, 4);
+    m.fillStyle = "rgba(248,242,230,0.45)";
+    m.fillRect(0, y + 4, S, 3);
+
+    for (let c = 0; c < cols; c++) {
+      const x = c * cW + cW * 0.24;
+      const ww = cW * 0.52;
+      const wh = fH * 0.58;
+      const wy = y + fH * 0.22;
+
+      // Recessed dark window pane
+      m.fillStyle = "#2A3442";
+      m.fillRect(x, wy, ww, wh);
+      // Stone frame + iron balcony rail
+      m.strokeStyle = "#ABA08E";
+      m.lineWidth = 2.5;
+      m.strokeRect(x, wy, ww, wh);
+      m.fillStyle = "#3A3C40";
+      m.fillRect(x - 3, wy + wh - 10, ww + 6, 10);
+
+      // Warm lit Parisian apartments at night (~45% of windows lit)
+      if (rng() > 0.52) {
+        const warm = rng() > 0.4 ? "#FFB95A" : "#FFE09E";
+        em.fillStyle = warm;
+        em.fillRect(x + 3, wy + 3, ww - 6, wh - 12);
+      }
+    }
+  }
+
+  return {
+    map: finalizeTex(cMap, true, 1, 1),
+    emissiveMap: finalizeTex(cEm, true, 1, 1),
   };
 }
 

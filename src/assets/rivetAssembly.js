@@ -131,25 +131,31 @@ export function createRivetAssembly({ ironTex }) {
   heatLight.position.set(0, 0, 1.35);
   root.add(heatLight);
 
-  // 5. Articulated Riveting Hammer Head + Handle (Pivoting cleanly from right side)
+  // 5. Articulated Forged Steel Riveting Hammer (Sculpted Head + Collar + Tapered Handle)
   const hammerPivot = new THREE.Group();
-  hammerPivot.position.set(2.85, -1.35, 1.25);
+  hammerPivot.position.set(2.95, -1.25, 1.55);
   root.add(hammerPivot);
 
-  const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.14, 3.2, 12), woodHandleMat);
+  const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.13, 3.1, 16), woodHandleMat);
   handle.rotation.z = Math.PI / 3.1;
-  handle.position.set(-1.3, 0.72, 0);
+  handle.position.set(-1.35, 0.68, 0.25);
   hammerPivot.add(handle);
 
-  const hammerHead = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.44, 1.35, 18), steelToolMat);
+  // Sculpted forged steel hammer head with tapered rear peen, collar band, and concave forming die
+  const hammerHead = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.40, 0.95, 24), steelToolMat);
   hammerHead.rotation.x = Math.PI / 2;
-  hammerHead.position.set(-2.65, 1.35, 0.22);
+  hammerHead.position.set(-2.65, 1.25, 0.12);
   hammerHead.castShadow = true;
   hammerPivot.add(hammerHead);
 
-  const hammerDie = new THREE.Mesh(new THREE.CylinderGeometry(0.50, 0.46, 0.28, 18), flangeMat);
+  const hammerRearPeen = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.36, 0.32, 24), flangeMat);
+  hammerRearPeen.rotation.x = Math.PI / 2;
+  hammerRearPeen.position.set(-2.65, 1.25, 0.74);
+  hammerPivot.add(hammerRearPeen);
+
+  const hammerDie = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.38, 0.26, 24), flangeMat);
   hammerDie.rotation.x = Math.PI / 2;
-  hammerDie.position.set(-2.65, 1.35, -0.52);
+  hammerDie.position.set(-2.65, 1.25, -0.45);
   hammerPivot.add(hammerDie);
 
   // 6. Deterministic Spark Burst Particles on Hammer Impacts
@@ -206,10 +212,11 @@ export function createRivetAssembly({ ironTex }) {
     thermalMat.uniforms.uTemp.value = tp;
     heatLight.intensity = tp * 16.0;
 
-    // Hammer strike arc
+    // Hammer strike arc — parks cleanly to the right-back so glowing 900C rivet stays fully visible!
     const sw = clamp(hammerSwing, 0, 1);
-    hammerPivot.position.z = lerp(2.55, 1.32 + plateGap, sw);
-    hammerPivot.rotation.y = lerp(-0.42, 0.0, sw);
+    hammerPivot.position.x = lerp(3.45, 2.68, sw);
+    hammerPivot.position.z = lerp(2.15, 1.18 + plateGap, sw);
+    hammerPivot.rotation.y = lerp(-0.62, 0.0, sw);
 
     // Sparks flying from exact hammer hit timestamps
     for (let i = 0; i < sparkCount; i++) {

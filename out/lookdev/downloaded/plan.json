@@ -1,0 +1,45 @@
+{
+  "size": "720x1280",
+  "lookdev": {
+    "out": "out/lookdev",
+    "frames": [4.5, 32.0, 76.6, 121.0]
+  },
+  "assets": [
+    {
+      "asset": "eiffelTower",
+      "sheet": "out/lookdev/assets-eiffelTower.jpg",
+      "scale": 0.5,
+      "views": ["front", "three-quarter", "side", "detail"]
+    },
+    {
+      "asset": "caisson",
+      "sheet": "out/lookdev/assets-caisson.jpg",
+      "scale": 0.5,
+      "views": ["front", "three-quarter", "side", "detail"]
+    },
+    {
+      "asset": "creeperCrane",
+      "sheet": "out/lookdev/assets-creeperCrane.jpg",
+      "scale": 0.5,
+      "views": ["front", "three-quarter", "side", "detail"]
+    },
+    {
+      "asset": "rivetAssembly",
+      "sheet": "out/lookdev/assets-rivetAssembly.jpg",
+      "scale": 0.5,
+      "views": ["front", "three-quarter", "side", "detail"]
+    },
+    {
+      "asset": "hydraulicLift",
+      "sheet": "out/lookdev/assets-hydraulicLift.jpg",
+      "scale": 0.5,
+      "views": ["front", "three-quarter", "side", "detail"]
+    },
+    {
+      "asset": "parisEnvironment",
+      "sheet": "out/lookdev/assets-parisEnvironment.jpg",
+      "scale": 0.5,
+      "views": ["front", "three-quarter", "side", "detail"]
+    }
+  ]
+}

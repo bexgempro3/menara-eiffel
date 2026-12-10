@@ -46,7 +46,7 @@ export function buildInstancedStruts(struts, material, castShadow = true, receiv
  * Create instanced hemispherical rivet heads at given { pos, normal, radius }.
  */
 export function buildInstancedRivets(rivets, material) {
-  const geo = new THREE.SphereGeometry(1, 10, 8);
+  const geo = new THREE.SphereGeometry(1, 20, 14);
   const mesh = new THREE.InstancedMesh(geo, material, Math.max(1, rivets.length));
   const m = new THREE.Matrix4();
   const q = new THREE.Quaternion();

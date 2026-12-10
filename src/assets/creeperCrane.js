@@ -228,7 +228,7 @@ export function createCreeperCrane({ ironTex }) {
   const puffMat = new THREE.MeshStandardMaterial({
     color: 0xeef2f5,
     transparent: true,
-    opacity: 0.55,
+    opacity: 0.28,
     roughness: 1.0,
     depthWrite: false,
   });

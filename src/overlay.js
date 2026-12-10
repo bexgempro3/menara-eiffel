@@ -250,8 +250,8 @@ export function createOverlay(canvas, cues = []) {
       drawChapterTag("02", "CAISSON & DONGKRAK HIDROLIK", a);
       const caissonA = a * (1 - smoothstep(36.8, 37.8, t));
       const jackA = a * smoothstep(37.2, 38.2, t);
-      drawCallout(new THREE.Vector3(0, -13.0, 1.5), 75, -55, "CAISSON -15 m", "Udara bertekanan", PALETTE.accentCyan, camera, caissonA);
-      drawCallout(new THREE.Vector3(-6.2, -5.5, 1.0), -65, -40, "AIR SUNGAI SEINE", "Tertahan tekanan", PALETTE.accentCyan, camera, caissonA * 0.92);
+      drawCallout(new THREE.Vector3(0.4, -13.0, 1.5), 65, -55, "CAISSON -15 m", "Udara bertekanan", PALETTE.accentCyan, camera, caissonA);
+      drawCallout(new THREE.Vector3(-4.2, -5.8, 1.0), 60, -45, "AIR SUNGAI SEINE", "Tertahan tekanan", PALETTE.accentCyan, camera, caissonA * 0.92);
       drawCallout(new THREE.Vector3(0.4, 4.2, 0.2), 75, -80, "DONGKRAK 800 TON", "Sudut kaki 54°", PALETTE.accentAmber, camera, jackA);
     } else if (shot.id === "S4") {
       const a = smoothstep(SHOTS.S4.start + 0.5, SHOTS.S4.start + 1.3, t) * (1 - smoothstep(SHOTS.S4.end - 0.7, SHOTS.S4.end, t));

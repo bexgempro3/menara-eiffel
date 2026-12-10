@@ -4,6 +4,7 @@ import { clamp, easeInOutCubic, easeOutCubic, lerp, segT, smoothstep } from "../
 import {
   createContactShadowTexture,
   createGravelTextures,
+  createHaussmannTextures,
   createLimestoneTextures,
   createProceduralEnvMap,
   createSoilStrataTextures,
@@ -84,6 +85,7 @@ export function createDirector(webglCanvas, overlay) {
   const soilTex = createSoilStrataTextures(303);
   const gravelTex = createGravelTextures(404);
   const timberTex = createTimberTextures(505);
+  const haussmannTex = createHaussmannTextures(606);
   const contactTex = createContactShadowTexture();
 
   // Mount all 6 dedicated hero/environment assets into isolated stage groups
@@ -95,7 +97,7 @@ export function createDirector(webglCanvas, overlay) {
   scene.add(stageA, stageB, stageC, stageD, assetStudio);
 
   const eiffel = createEiffelTower({ ironTex, limestoneTex, contactTex });
-  const parisEnv = createParisEnvironment({ gravelTex, limestoneTex, timberTex, ironTex, contactTex });
+  const parisEnv = createParisEnvironment({ gravelTex, limestoneTex, timberTex, ironTex, haussmannTex, contactTex });
   const crane = createCreeperCrane({ ironTex });
   crane.root.scale.setScalar(0.16); // Mounted scale on Stage A tower
   stageA.add(eiffel.root, parisEnv.root, crane.root);
@@ -197,27 +199,27 @@ export function createDirector(webglCanvas, overlay) {
       creeperCrane: {
         setup: () => {
           craneStandalone.root.visible = true;
-          craneStandalone.update({ jibYaw: 0.25, hoistLen: 3.4, ratchetStep: 0.3, t: 2.0 });
+          craneStandalone.update({ jibYaw: 0.25, hoistLen: 3.2, ratchetStep: 0.3, t: 2.0 });
           studioFloor.position.y = -0.82;
-          applyShadowFrustum(10, 2);
+          applyShadowFrustum(12, 2);
         },
-        front: { pos: [0, 2.8, 13.5], look: [0, 2.2, 1.5], fov: 44 },
-        "three-quarter": { pos: [9.5, 4.2, 10.5], look: [0, 2.2, 1.5], fov: 44 },
-        side: { pos: [13.5, 2.8, 1.5], look: [0, 2.2, 1.5], fov: 44 },
-        detail: { pos: [4.2, 1.8, 4.2], look: [0, 1.2, 0.2], fov: 40 },
+        front: { pos: [0, 3.2, 17.5], look: [0, 2.4, 2.2], fov: 44 },
+        "three-quarter": { pos: [12.5, 4.8, 13.5], look: [0, 2.4, 2.0], fov: 44 },
+        side: { pos: [17.5, 3.2, 2.0], look: [0, 2.4, 2.0], fov: 44 },
+        detail: { pos: [4.8, 2.2, 4.8], look: [0, 1.4, 0.2], fov: 40 },
       },
       rivetAssembly: {
         setup: () => {
           stageC.visible = true;
           rivet.root.visible = true;
           studioFloor.visible = false;
-          rivet.update({ insertProgress: 1.0, flattenProgress: 0.55, temp: 0.88, hammerSwing: 0.35, sparkAges: [0.12, -1, -1] });
+          rivet.update({ insertProgress: 1.0, flattenProgress: 0.55, temp: 0.88, hammerSwing: 0.15, sparkAges: [0.12, -1, -1] });
           applyShadowFrustum(6, 0);
         },
-        front: { pos: [0, 0.2, 7.6], look: [0, 0, 0], fov: 40 },
-        "three-quarter": { pos: [4.8, 1.8, 6.2], look: [0.1, 0, 0], fov: 40 },
+        front: { pos: [-1.2, 0.3, 7.6], look: [0.1, 0, 0], fov: 40 },
+        "three-quarter": { pos: [-3.8, 1.5, 6.4], look: [0.2, 0, 0], fov: 40 },
         side: { pos: [7.5, 0.4, 1.4], look: [0, 0, 0], fov: 40 },
-        detail: { pos: [2.2, 0.8, 4.0], look: [0, 0, 0.35], fov: 36 },
+        detail: { pos: [-2.4, 0.7, 3.9], look: [0, 0, 0.35], fov: 36 },
       },
       hydraulicLift: {
         setup: () => {
@@ -405,15 +407,15 @@ export function createDirector(webglCanvas, overlay) {
       rivet.update(rp);
       hudState.rivetTemp = rp.temp;
 
-      // Locked telephoto macro with crisp impact micro-punch on each hammer hit
+      // Locked telephoto macro from left-3/4 angle so glowing 900C rivet & clamping gap stay hero!
       let punch = 0;
       for (const age of rp.sparkAges) {
         if (age >= 0 && age < 0.16) punch += (1 - age / 0.16) * 0.14;
       }
-      camera.fov = 34;
+      camera.fov = 35;
       const drift = Math.sin(shot.u * Math.PI) * 0.45;
-      camera.position.set(1.65 + drift, 0.72 + punch * 0.4, 6.2 - punch);
-      camera.lookAt(0, 0.05, 0.3);
+      camera.position.set(-2.95 - drift, 0.72 + punch * 0.35, 5.8 - punch);
+      camera.lookAt(0.15, 0.05, 0.25);
     } else if (shot.id === "S7") {
       // S7 (Signature Shot): Full Tower Storm Wind Simulation & Koechlin Exponential Curve Physics
       setStageVisibility({ a: true });
@@ -457,11 +459,10 @@ export function createDirector(webglCanvas, overlay) {
       });
 
       const u = easeInOutCubic(shot.u);
-      camera.fov = 38;
-      camera.position.set(lerp(5.5, 0.0, u), lerp(24.5, 13.8, u), lerp(19.0, -44.0, u) * -1);
-      // Smooth majestic pullback framing tower + Seine reflection
-      camera.position.set(lerp(6.5, 11.0, u), lerp(22.5, 14.2, u), lerp(24.0, 44.5, u));
-      camera.lookAt(0, lerp(21.0, 14.2, u), 0);
+      camera.fov = 40;
+      // Smooth majestic pullback framing entire 300m glowing Eiffel Tower + Seine night reflection cleanly below title
+      camera.position.set(lerp(6.5, 13.5, u), lerp(20.5, 13.5, u), lerp(26.0, 52.0, u));
+      camera.lookAt(0, lerp(19.5, 15.8, u), 0);
     }
 
     camera.updateProjectionMatrix();
